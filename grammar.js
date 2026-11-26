@@ -207,6 +207,30 @@ module.exports = grammar({
                 SEMICOLON
             ),
 
+        // One target of a destructuring assignment such as
+        // `const a: u8, var b = .{ 1, 2 };`
+        VarDeclProto: ($) =>
+            seq(
+                keyword(choice("const", "var"), $),
+                field("variable_type_function", $.IDENTIFIER),
+                optional(seq(COLON, $._TypeExpr)),
+                optional($.ByteAlign),
+                optional($.AddrSpace),
+                optional($.LinkSection)
+            ),
+
+        _DestructureTarget: ($) => choice($.VarDeclProto, $._Expr),
+
+        // `a, b = .{ 1, 2 };` or `const a, const b = pair;` (Zig 0.12 and later)
+        DestructureStatement: ($) =>
+            seq(
+                $._DestructureTarget,
+                repeat1(seq(COMMA, $._DestructureTarget)),
+                EQUAL,
+                $._Expr,
+                SEMICOLON
+            ),
+
         ContainerField: ($) =>
             prec(PREC.assign,
                 seq(
@@ -247,6 +271,7 @@ module.exports = grammar({
                     $.IfStatement,
                     $.LabeledStatement,
                     $.SwitchExpr,
+                    $.DestructureStatement,
                     seq($.AssignExpr, SEMICOLON)
                 )
             ),

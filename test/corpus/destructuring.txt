@@ -1,0 +1,123 @@
+================================================================================
+Destructuring declarations
+================================================================================
+
+fn f() void {
+    const a: usize, var b = .{ 1, 2 };
+    const x, const y = pair;
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (Decl
+    (FnProto
+      (IDENTIFIER)
+      (ParamDeclList)
+      (ErrorUnionExpr
+        (SuffixExpr
+          (BuildinTypeExpr))))
+    (Block
+      (Statement
+        (DestructureStatement
+          (VarDeclProto
+            (IDENTIFIER)
+            (ErrorUnionExpr
+              (SuffixExpr
+                (BuildinTypeExpr))))
+          (VarDeclProto
+            (IDENTIFIER))
+          (ErrorUnionExpr
+            (SuffixExpr
+              (InitList
+                (ErrorUnionExpr
+                  (SuffixExpr
+                    (INTEGER)))
+                (ErrorUnionExpr
+                  (SuffixExpr
+                    (INTEGER))))))))
+      (Statement
+        (DestructureStatement
+          (VarDeclProto
+            (IDENTIFIER))
+          (VarDeclProto
+            (IDENTIFIER))
+          (ErrorUnionExpr
+            (SuffixExpr
+              (IDENTIFIER))))))))
+
+================================================================================
+Destructuring assignments
+================================================================================
+
+fn f() void {
+    data[i][k], data[k][j] = .{ n, n + delta };
+    a, b = .{ b, a };
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (Decl
+    (FnProto
+      (IDENTIFIER)
+      (ParamDeclList)
+      (ErrorUnionExpr
+        (SuffixExpr
+          (BuildinTypeExpr))))
+    (Block
+      (Statement
+        (DestructureStatement
+          (ErrorUnionExpr
+            (SuffixExpr
+              (IDENTIFIER)
+              (SuffixOp
+                (ErrorUnionExpr
+                  (SuffixExpr
+                    (IDENTIFIER))))
+              (SuffixOp
+                (ErrorUnionExpr
+                  (SuffixExpr
+                    (IDENTIFIER))))))
+          (ErrorUnionExpr
+            (SuffixExpr
+              (IDENTIFIER)
+              (SuffixOp
+                (ErrorUnionExpr
+                  (SuffixExpr
+                    (IDENTIFIER))))
+              (SuffixOp
+                (ErrorUnionExpr
+                  (SuffixExpr
+                    (IDENTIFIER))))))
+          (ErrorUnionExpr
+            (SuffixExpr
+              (InitList
+                (ErrorUnionExpr
+                  (SuffixExpr
+                    (IDENTIFIER)))
+                (BinaryExpr
+                  (ErrorUnionExpr
+                    (SuffixExpr
+                      (IDENTIFIER)))
+                  (AdditionOp)
+                  (ErrorUnionExpr
+                    (SuffixExpr
+                      (IDENTIFIER)))))))))
+      (Statement
+        (DestructureStatement
+          (ErrorUnionExpr
+            (SuffixExpr
+              (IDENTIFIER)))
+          (ErrorUnionExpr
+            (SuffixExpr
+              (IDENTIFIER)))
+          (ErrorUnionExpr
+            (SuffixExpr
+              (InitList
+                (ErrorUnionExpr
+                  (SuffixExpr
+                    (IDENTIFIER)))
+                (ErrorUnionExpr
+                  (SuffixExpr
+                    (IDENTIFIER)))))))))))
